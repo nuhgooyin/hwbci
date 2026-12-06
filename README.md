@@ -6,8 +6,10 @@ trained with connectionist temporal classification (CTC)**: it reads 192 channel
 sequence of characters, without a language model and without character-level timing labels. We evaluate it on the
 dataset's two official train/test splits with character and word error rates (CER, WER).
 
-Every choice was made on validation sentences; the test set was evaluated once per run, with the best-validation
-checkpoint, and opened only after training and all choices were finished.
+Every choice was made on validation sentences. The test results were read once, after training and all choices
+were finished; each run was evaluated with its best-validation checkpoint. The one exception is an early pilot run on
+HeldOutBlocks, whose test CER (16.7%, against 8.4% on validation) was seen before the final settings were chosen. It
+is not part of the results.
 
 ## Contents
 
@@ -159,8 +161,8 @@ CER in %, mean ± std over the runs that escaped; † no run escaped, mean ± st
 | **Half + warm-up (final model)** | 3 of 3 | **3.32 ± 0.26** | 3 of 3 | **2.83 ± 0.10** |
 | Full + warm-up | 3 of 3 | 5.34 ± 0.26 | 3 of 3 | 5.04 ± 0.20 |
 
-\* The escaped run (seed 1) had turned into NaN at epoch 13 before batches with non-finite gradients were skipped;
-it was restarted from scratch with the same seed.
+\* Seeds 1 and 2 of this row had turned into NaN (at epochs 13 and 22) before batches with non-finite gradients were
+skipped; both were restarted from scratch with the same seeds. Seed 1 is the run that escaped.
 
 **Bin size and learning rate** (one run each, seed 0, constant noise, no warm-up; best validation CER in %,
 "stuck" = never below 40%). At 40 and 80 ms the white-noise SD was scaled down for the coarser bins (full: 0.86 and
@@ -234,15 +236,19 @@ What the table shows:
 
 Training curve of the final model: see [Training](#training).
 
-**Why the performance is reasonable for this problem.** Chance level is near 100% CER: the MLP baseline, which
-decodes each moment on its own, stays near 50–75%. Our decoder outputs characters with best-path decoding and no
+**Why the performance is reasonable for this problem.** Chance level is near 100% CER, a model that ignores
+the neural input and writes common sentence openings scores about 72% (the plateau where failed runs stay), and the
+MLP baseline, which decodes each moment on its own, stays near 50–75%. Our decoder outputs characters with best-path decoding and no
 language model, so every spelling mistake counts; the original study's best results (0.34% / 0.90% CER) add a
 language model on top of the raw outputs we compare against. It learns from about 500 sentences of a single
 participant (fewer after holding out validation sentences), with only sentence-level text as targets, while the
 original decoder was trained with character timing labels from an HMM and with synthetic sentences. On
 HeldOutTrials it comes within 0.4 percentage points of that decoder's raw output. HeldOutBlocks is the harder test,
 since its test blocks were recorded later and in closed loop; there it is about 1.6 points behind the original
-real-time decoder and 3.9 points behind its offline raw output.
+real-time decoder and 3.9 points behind its offline raw output. We see two reasons for the remaining gap on
+HeldOutBlocks. The original pipeline builds synthetic sentences from single-character snippets, which makes its
+training data far more varied and which we cannot do without character labels. And our validation sentences come
+from the training blocks, so they could not choose settings for robustness to later blocks.
 
 ## Ethical considerations
 
@@ -254,7 +260,7 @@ real-time decoder and 3.9 points behind its offline raw output.
 - **Errors carry meaning.** A wrong character can change what a person appears to say. A communication system
   built on such a decoder must show the user the decoded text and let them correct it before it is sent;
   error rates should be reported honestly, including runs that failed to train.
-- **Generalization.** All results come from one person with tetraplegia, recorded over a few months. They do not
+- **Generalization.** All results come from one person with tetraplegia, recorded over about eight months. They do not
   show that the method works for other people, other implants or over years; claims should be limited accordingly.
 - **Access.** Intracortical BCIs require brain surgery and expensive equipment. Research such as this should not
   be presented as an available treatment, and future benefits should be weighed against the risks of surgery.
