@@ -1,6 +1,6 @@
 # Decoding attempted handwriting from motor-cortex activity with a GRU and CTC
 
-CSC413 final project. We decode text from the neural activity of a person who attempts to write by hand, using the
+We decode text from the neural activity of a person who attempts to write by hand, using the
 public dataset of Willett et al. (2021). Our model is a **per-session linear input layer followed by a two-layer GRU
 trained with connectionist temporal classification (CTC)**: it reads 192 channels of spike counts and outputs a
 sequence of characters, without a language model and without character-level timing labels. We evaluate it on the
