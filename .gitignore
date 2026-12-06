@@ -1,0 +1,17 @@
+# data and results (never commit)
+data/
+runs/
+runs_failed/
+slurm_logs/
+results/
+*.pt
+# local environment
+.venv/
+__pycache__/
+.DS_Store
+# downloaded archives and the dataset readme (copies live in data/raw/)
+*.tar.gz
+*.zip
+readme.pdf
+# documents in the top folder (proposal, dataset readme); the figure PDFs in figures/ are tracked
+/*.pdf

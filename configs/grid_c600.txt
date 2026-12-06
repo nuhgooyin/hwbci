@@ -1,0 +1,22 @@
+--split HeldOutTrials --seed 0 --encoder gru --max_epochs 600 --patience 600 --run_name gru-trials-s0-c600
+--split HeldOutBlocks --seed 0 --encoder gru --max_epochs 600 --patience 600 --run_name gru-blocks-s0-c600
+--split HeldOutTrials --seed 0 --encoder gru --single_letters --max_epochs 600 --patience 600 --run_name gru-sl-trials-s0-c600
+--split HeldOutBlocks --seed 0 --encoder gru --single_letters --max_epochs 600 --patience 600 --run_name gru-sl-blocks-s0-c600
+--split HeldOutTrials --seed 0 --encoder mlp --max_epochs 600 --patience 600 --run_name mlp-trials-s0-c600
+--split HeldOutBlocks --seed 0 --encoder mlp --max_epochs 600 --patience 600 --run_name mlp-blocks-s0-c600
+--split HeldOutTrials --seed 0 --encoder mlp --single_letters --max_epochs 600 --patience 600 --run_name mlp-sl-trials-s0-c600
+--split HeldOutBlocks --seed 0 --encoder mlp --single_letters --max_epochs 600 --patience 600 --run_name mlp-sl-blocks-s0-c600
+--split HeldOutBlocks --seed 0 --encoder gru --input_layer shared --max_epochs 600 --patience 600 --run_name shared-blocks-s0-c600
+--split HeldOutBlocks --seed 0 --encoder gru --input_layer shared --single_letters --max_epochs 600 --patience 600 --run_name shared-sl-blocks-s0-c600
+--split HeldOutTrials --seed 1 --encoder gru --max_epochs 600 --patience 600 --run_name gru-trials-s1-c600
+--split HeldOutBlocks --seed 1 --encoder gru --max_epochs 600 --patience 600 --run_name gru-blocks-s1-c600
+--split HeldOutTrials --seed 1 --encoder gru --single_letters --max_epochs 600 --patience 600 --run_name gru-sl-trials-s1-c600
+--split HeldOutBlocks --seed 1 --encoder gru --single_letters --max_epochs 600 --patience 600 --run_name gru-sl-blocks-s1-c600
+--split HeldOutBlocks --seed 1 --encoder gru --input_layer shared --max_epochs 600 --patience 600 --run_name shared-blocks-s1-c600
+--split HeldOutBlocks --seed 1 --encoder gru --input_layer shared --single_letters --max_epochs 600 --patience 600 --run_name shared-sl-blocks-s1-c600
+--split HeldOutTrials --seed 2 --encoder gru --max_epochs 600 --patience 600 --run_name gru-trials-s2-c600
+--split HeldOutBlocks --seed 2 --encoder gru --max_epochs 600 --patience 600 --run_name gru-blocks-s2-c600
+--split HeldOutTrials --seed 2 --encoder gru --single_letters --max_epochs 600 --patience 600 --run_name gru-sl-trials-s2-c600
+--split HeldOutBlocks --seed 2 --encoder gru --single_letters --max_epochs 600 --patience 600 --run_name gru-sl-blocks-s2-c600
+--split HeldOutBlocks --seed 2 --encoder gru --input_layer shared --max_epochs 600 --patience 600 --run_name shared-blocks-s2-c600
+--split HeldOutBlocks --seed 2 --encoder gru --input_layer shared --single_letters --max_epochs 600 --patience 600 --run_name shared-sl-blocks-s2-c600

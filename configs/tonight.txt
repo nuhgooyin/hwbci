@@ -1,0 +1,8 @@
+--split HeldOutTrials --seed 0 --encoder gru --run_name gru-trials-s0
+--split HeldOutBlocks --seed 0 --encoder gru --run_name gru-blocks-s0
+--split HeldOutTrials --seed 0 --encoder gru --single_letters --run_name gru-sl-trials-s0
+--split HeldOutBlocks --seed 0 --encoder gru --single_letters --run_name gru-sl-blocks-s0
+--split HeldOutTrials --seed 0 --encoder mlp --run_name mlp-trials-s0
+--split HeldOutBlocks --seed 0 --encoder mlp --run_name mlp-blocks-s0
+--split HeldOutTrials --seed 0 --encoder mlp --single_letters --run_name mlp-sl-trials-s0
+--split HeldOutBlocks --seed 0 --encoder mlp --single_letters --run_name mlp-sl-blocks-s0

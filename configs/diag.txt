@@ -1,0 +1,12 @@
+--split HeldOutTrials --seed 0 --encoder gru --noise_sd 0.6 --offset_sd 0.3 --max_epochs 600 --patience 600 --run_name gru-20ms-half-trials-s0
+--split HeldOutTrials --seed 0 --encoder gru --bin_ms 40 --noise_sd 0.86 --max_epochs 600 --patience 600 --run_name gru-40ms-trials-s0
+--split HeldOutTrials --seed 0 --encoder gru --bin_ms 40 --noise_sd 0.43 --offset_sd 0.3 --max_epochs 600 --patience 600 --run_name gru-40ms-half-trials-s0
+--split HeldOutTrials --seed 0 --encoder gru --bin_ms 80 --noise_sd 0.58 --max_epochs 600 --patience 600 --run_name gru-80ms-trials-s0
+--split HeldOutTrials --seed 0 --encoder gru --bin_ms 80 --noise_sd 0.29 --offset_sd 0.3 --max_epochs 600 --patience 600 --run_name gru-80ms-half-trials-s0
+--split HeldOutBlocks --seed 0 --encoder gru --noise_sd 0.6 --offset_sd 0.3 --max_epochs 600 --patience 600 --run_name gru-20ms-half-blocks-s0
+--split HeldOutBlocks --seed 0 --encoder gru --bin_ms 40 --noise_sd 0.86 --max_epochs 600 --patience 600 --run_name gru-40ms-blocks-s0
+--split HeldOutBlocks --seed 0 --encoder gru --bin_ms 40 --noise_sd 0.43 --offset_sd 0.3 --max_epochs 600 --patience 600 --run_name gru-40ms-half-blocks-s0
+--split HeldOutBlocks --seed 0 --encoder gru --bin_ms 80 --noise_sd 0.58 --max_epochs 600 --patience 600 --run_name gru-80ms-blocks-s0
+--split HeldOutBlocks --seed 0 --encoder gru --bin_ms 80 --noise_sd 0.29 --offset_sd 0.3 --max_epochs 600 --patience 600 --run_name gru-80ms-half-blocks-s0
+--split HeldOutBlocks --seed 0 --encoder gru --no_aug --max_epochs 600 --patience 600 --run_name gru-20ms-noaug-blocks-s0
+--split HeldOutBlocks --seed 0 --encoder gru --lr 3e-4 --max_epochs 600 --patience 600 --run_name gru-20ms-lr3e-4-blocks-s0

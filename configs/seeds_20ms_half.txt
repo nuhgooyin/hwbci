@@ -1,0 +1,4 @@
+--split HeldOutTrials --seed 1 --encoder gru --noise_sd 0.6 --offset_sd 0.3 --max_epochs 600 --patience 600 --run_name gru-20ms-half-trials-s1
+--split HeldOutBlocks --seed 1 --encoder gru --noise_sd 0.6 --offset_sd 0.3 --max_epochs 600 --patience 600 --run_name gru-20ms-half-blocks-s1
+--split HeldOutTrials --seed 2 --encoder gru --noise_sd 0.6 --offset_sd 0.3 --max_epochs 600 --patience 600 --run_name gru-20ms-half-trials-s2
+--split HeldOutBlocks --seed 2 --encoder gru --noise_sd 0.6 --offset_sd 0.3 --max_epochs 600 --patience 600 --run_name gru-20ms-half-blocks-s2
